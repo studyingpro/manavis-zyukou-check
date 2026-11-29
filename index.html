@@ -48,14 +48,19 @@
   header {
     background-color: var(--bg-card);
     border-radius: var(--radius-lg);
-    padding: 28px 32px;
+    padding: 26px 32px;
     margin-bottom: 24px;
     box-shadow: var(--shadow-soft);
     border: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
   }
 
   .header-title h1 {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 700;
     color: var(--text-main);
     letter-spacing: 0.02em;
@@ -74,10 +79,87 @@
   }
 
   .header-title p {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--text-muted);
     margin-top: 6px;
     padding-left: 24px;
+  }
+
+  /* Sync Status & Room Switcher */
+  .sync-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .sync-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-subtle);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+  }
+
+  .sync-badge.synced {
+    background-color: var(--accent-sage-light);
+    color: var(--accent-sage);
+  }
+
+  .sync-badge.syncing {
+    background-color: var(--accent-blue-light);
+    color: var(--accent-blue);
+  }
+
+  .sync-badge.error {
+    background-color: var(--accent-terracotta-light);
+    color: var(--accent-terracotta);
+  }
+
+  .sync-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  .sync-badge.syncing .sync-indicator {
+    animation: pulse 1.2s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .room-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .room-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .room-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--text-main);
   }
 
   /* Summary Dashboard */
@@ -435,7 +517,7 @@
     font-family: inherit;
     font-size: 0.8rem;
     color: var(--text-main);
-    width: 140px;
+    width: 150px;
     transition: all 0.2s;
   }
 
@@ -450,13 +532,105 @@
     color: #B2B6B2;
   }
 
+  /* Custom Modal Overlay (No browser alert/confirm) */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 64, 61, 0.35);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 16px 40px rgba(61, 64, 61, 0.14);
+    border: 1px solid var(--border-color);
+  }
+
+  .modal-card h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-main);
+  }
+
+  .modal-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .modal-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 18px;
+    outline: none;
+  }
+
+  .modal-input:focus {
+    border-color: var(--accent-sage);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background: var(--accent-sage);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-danger {
+    background: var(--accent-terracotta);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   /* Print Styles */
   @media print {
     body {
       background: #FFFFFF;
       padding: 0;
     }
-    .controls, .action-buttons {
+    .controls, .action-buttons, .sync-area, .modal-overlay {
       display: none !important;
     }
     .stat-card, header, .course-item {
@@ -472,6 +646,14 @@
   @media (max-width: 640px) {
     header {
       padding: 20px;
+    }
+    .sync-area {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
     }
     .course-item {
       flex-wrap: wrap;
@@ -489,7 +671,17 @@
   <header>
     <div class="header-title">
       <h1><span class="header-dot"></span>マナビス受講講座チェックリスト</h1>
-      <p>テキスト・受講状況の紛失防止＆確認用リスト（自動保存されます）</p>
+      <p>テキスト・受講状況の紛失防止＆確認用リスト（別デバイスとリアルタイム同期）</p>
+    </div>
+    <div class="sync-area">
+      <div class="sync-badge syncing" id="sync-badge">
+        <span class="sync-indicator"></span>
+        <span id="sync-text">接続中...</span>
+      </div>
+      <div class="room-control">
+        <span>共有グループ: <strong id="current-room-label">デフォルト</strong></span>
+        <button class="room-btn" id="open-room-modal-btn">切り替え</button>
+      </div>
     </div>
   </header>
 
@@ -534,8 +726,8 @@
     </div>
 
     <div class="action-buttons">
-      <button class="btn-outline" onclick="window.print()">印刷する</button>
-      <button class="btn-outline" onclick="resetAll()">リセット</button>
+      <button class="btn-outline" id="print-btn">印刷する</button>
+      <button class="btn-outline" id="open-reset-modal-btn">リセット</button>
     </div>
   </div>
 
@@ -562,7 +754,37 @@
   </section>
 </div>
 
-<script>
+<!-- リセット確認モーダル -->
+<div class="modal-overlay" id="reset-modal">
+  <div class="modal-card">
+    <h2>データの初期化</h2>
+    <p>すべてのチェック状態とメモをリセットします。同期している他のデバイスからも削除されます。よろしいですか？</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancel-reset-btn">キャンセル</button>
+      <button class="btn-danger" id="confirm-reset-btn">リセットする</button>
+    </div>
+  </div>
+</div>
+
+<!-- 共有グループ（合言葉）切り替えモーダル -->
+<div class="modal-overlay" id="room-modal">
+  <div class="modal-card">
+    <h2>共有グループの切り替え</h2>
+    <p>初期状態（default）では開いたすべての端末と自動同期されます。別の合言葉を設定すると、同じ合言葉を入力した端末同士だけで同期できます。</p>
+    <input type="text" class="modal-input" id="room-input" placeholder="合言葉を入力（空欄でデフォルトに戻す）">
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancel-room-btn">閉じる</button>
+      <button class="btn-primary" id="save-room-btn">切り替える</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+// 全47講座データ
 const courses = [
   // 英語 (No. 1 - 26)
   { id: "eng-1", subject: "english", no: 1, code: "02189", name: "英文読解・解釈（レベル２）　UNIT②", teacher: "天倉 一博" },
@@ -616,16 +838,151 @@ const courses = [
   { id: "math-21", subject: "math", no: 21, code: "22751", name: "数学Ｃ－ベクトル－（レベル２）　単元①", teacher: "森本 啓夫" }
 ];
 
-const STORAGE_KEY = "manavis_checklist_v3";
-let savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+// アプリ状態（メモリ内保持＆Firestore同期）
+let savedState = {};
 let currentFilter = "all";
 let searchQuery = "";
+let currentRoomId = "default";
+let db = null;
+let auth = null;
+let currentUser = null;
+let unsubscribeSnapshot = null;
+let noteDebounceTimers = {};
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
-  updateStats();
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+// URLパラメータ(?room=xxx)があれば初期ルームとして取得
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("room")) {
+  const sanitized = sanitizeRoomId(urlParams.get("room"));
+  if (sanitized) currentRoomId = sanitized;
 }
 
+function sanitizeRoomId(raw) {
+  return raw.trim().replace(/[^a-zA-Z0-9_\-\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/g, "").slice(0, 40);
+}
+
+// 同期バッジ更新
+function setSyncStatus(status, text) {
+  const badge = document.getElementById("sync-badge");
+  const textEl = document.getElementById("sync-text");
+  badge.className = `sync-badge ${status}`;
+  textEl.textContent = text;
+}
+
+// 部屋ラベル更新
+function updateRoomLabel() {
+  const label = document.getElementById("current-room-label");
+  label.textContent = currentRoomId === "default" ? "デフォルト" : currentRoomId;
+}
+
+// Firestore初期化と認証
+async function initFirebase() {
+  try {
+    if (typeof __firebase_config === 'undefined') {
+      setSyncStatus("error", "オフラインモード");
+      return;
+    }
+    const firebaseConfig = JSON.parse(__firebase_config);
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      const cred = await signInWithCustomToken(auth, __initial_auth_token);
+      currentUser = cred.user;
+    } else {
+      const cred = await signInAnonymously(auth);
+      currentUser = cred.user;
+    }
+
+    subscribeToRoom(currentRoomId);
+  } catch (err) {
+    console.error("Firebase init error:", err);
+    setSyncStatus("error", "同期エラー");
+  }
+}
+
+// 指定したルームのリアルタイム監視を開始
+function subscribeToRoom(roomId) {
+  if (!db || !currentUser) return;
+
+  if (unsubscribeSnapshot) {
+    unsubscribeSnapshot();
+    unsubscribeSnapshot = null;
+  }
+
+  setSyncStatus("syncing", "同期中...");
+  updateRoomLabel();
+
+  // RULE 1: /artifacts/{appId}/public/data/{collectionName}/{documentId}
+  const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'manavis_sync_rooms', roomId);
+
+  unsubscribeSnapshot = onSnapshot(
+    docRef,
+    (snapshot) => {
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+        savedState = data.courses || {};
+      } else {
+        savedState = {};
+      }
+      renderLists();
+      updateStats();
+      setSyncStatus("synced", "同期済み");
+    },
+    (error) => {
+      console.error("Snapshot listener error:", error);
+      setSyncStatus("error", "同期エラー");
+    }
+  );
+}
+
+// Firestoreへ状態を保存（マージ書き込みで他端末の変更と競合しにくくする）
+async function syncCourseToCloud(courseId, partialData) {
+  if (!db || !currentUser) return;
+  setSyncStatus("syncing", "同期中...");
+  try {
+    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'manavis_sync_rooms', currentRoomId);
+    await setDoc(
+      docRef,
+      {
+        courses: {
+          [courseId]: partialData
+        },
+        updatedAt: Date.now()
+      },
+      { merge: true }
+    );
+    setSyncStatus("synced", "同期済み");
+  } catch (err) {
+    console.error("Write error:", err);
+    setSyncStatus("error", "保存失敗");
+  }
+}
+
+// 全データリセット
+async function resetCloudData() {
+  savedState = {};
+  renderLists();
+  updateStats();
+
+  if (!db || !currentUser) return;
+  setSyncStatus("syncing", "同期中...");
+  try {
+    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'manavis_sync_rooms', currentRoomId);
+    await setDoc(docRef, {
+      courses: {},
+      updatedAt: Date.now()
+    });
+    setSyncStatus("synced", "同期済み");
+  } catch (err) {
+    console.error("Reset error:", err);
+    setSyncStatus("error", "リセット失敗");
+  }
+}
+
+// 統計バー更新
 function updateStats() {
   const engCourses = courses.filter(c => c.subject === "english");
   const mathCourses = courses.filter(c => c.subject === "math");
@@ -643,9 +1000,16 @@ function updateStats() {
   document.getElementById("math-bar").style.width = `${(mathChecked / mathCourses.length) * 100}%`;
 }
 
+// リスト描画
 function renderLists() {
   const listEng = document.getElementById("list-english");
   const listMath = document.getElementById("list-math");
+
+  // 現在フォーカス中のメモ欄があればIDとカーソル位置を退避
+  const activeEl = document.activeElement;
+  const focusedCourseId = activeEl && activeEl.classList.contains("note-input") ? activeEl.dataset.courseId : null;
+  const selectionStart = focusedCourseId ? activeEl.selectionStart : null;
+
   listEng.innerHTML = "";
   listMath.innerHTML = "";
 
@@ -655,7 +1019,6 @@ function renderLists() {
     const isChecked = !!savedState[course.id]?.checked;
     const noteText = savedState[course.id]?.note || "";
 
-    // Filter checks
     if (currentFilter === "english" && course.subject !== "english") return;
     if (currentFilter === "math" && course.subject !== "math") return;
     if (currentFilter === "unchecked" && isChecked) return;
@@ -669,7 +1032,7 @@ function renderLists() {
     item.className = `course-item ${isChecked ? "checked" : ""}`;
 
     item.innerHTML = `
-      <label class="checkbox-wrap" onclick="event.stopPropagation()">
+      <label class="checkbox-wrap">
         <input type="checkbox" ${isChecked ? "checked" : ""}>
         <span class="checkmark"></span>
       </label>
@@ -679,13 +1042,22 @@ function renderLists() {
         <span class="course-name">${course.name}</span>
         <span class="course-teacher">${course.teacher}</span>
       </div>
-      <input type="text" class="note-input" placeholder="メモ（例：棚にあり）" value="${escapeHtml(noteText)}" onclick="event.stopPropagation()">
+      <input type="text" class="note-input" data-course-id="${course.id}" placeholder="メモ（例：棚にあり）" value="${escapeHtml(noteText)}">
     `;
 
+    const checkboxWrap = item.querySelector('.checkbox-wrap');
     const checkbox = item.querySelector('input[type="checkbox"]');
     const noteInput = item.querySelector('.note-input');
 
-    // Toggle on card click
+    checkboxWrap.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    noteInput.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    // カード全体クリックでチェック切り替え
     item.addEventListener("click", () => {
       checkbox.checked = !checkbox.checked;
       toggleCourse(course.id, checkbox.checked, item);
@@ -695,10 +1067,16 @@ function renderLists() {
       toggleCourse(course.id, e.target.checked, item);
     });
 
+    // メモ入力時は少し遅延させてクラウド同期
     noteInput.addEventListener("input", (e) => {
+      const val = e.target.value;
       if (!savedState[course.id]) savedState[course.id] = {};
-      savedState[course.id].note = e.target.value;
-      saveState();
+      savedState[course.id].note = val;
+
+      clearTimeout(noteDebounceTimers[course.id]);
+      noteDebounceTimers[course.id] = setTimeout(() => {
+        syncCourseToCloud(course.id, { note: val });
+      }, 450);
     });
 
     if (course.subject === "english") {
@@ -708,40 +1086,46 @@ function renderLists() {
     }
   });
 
-  // Hide empty sections
   document.getElementById("section-english").style.display = listEng.children.length ? "block" : "none";
   document.getElementById("section-math").style.display = listMath.children.length ? "block" : "none";
+
+  // 入力中だったメモ欄のフォーカスを復元
+  if (focusedCourseId) {
+    const targetInput = document.querySelector(`.note-input[data-course-id="${focusedCourseId}"]`);
+    if (targetInput) {
+      targetInput.focus();
+      if (selectionStart !== null) {
+        targetInput.setSelectionRange(selectionStart, selectionStart);
+      }
+    }
+  }
 }
 
 function toggleCourse(id, checked, element) {
   if (!savedState[id]) savedState[id] = {};
   savedState[id].checked = checked;
+
   if (checked) {
     element.classList.add("checked");
   } else {
     element.classList.remove("checked");
   }
-  saveState();
+
+  updateStats();
+  syncCourseToCloud(id, { checked: checked });
+
   if (currentFilter === "unchecked") {
     setTimeout(renderLists, 200);
   }
 }
 
-function resetAll() {
-  if (confirm("すべてのチェックとメモをリセットしますか？")) {
-    savedState = {};
-    saveState();
-    renderLists();
-  }
-}
-
 function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, m => ({
+  return String(str).replace(/[&<>"']/g, m => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
 }
 
-// Event listeners for tabs
+// タブ切り替え
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -751,15 +1135,66 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
-// Search input
+// 検索ボックス
 document.getElementById("search-input").addEventListener("input", (e) => {
   searchQuery = e.target.value;
   renderLists();
 });
 
-// Initialize
+// 印刷ボタン
+document.getElementById("print-btn").addEventListener("click", () => {
+  window.print();
+});
+
+// リセットモーダル制御
+const resetModal = document.getElementById("reset-modal");
+document.getElementById("open-reset-modal-btn").addEventListener("click", () => {
+  resetModal.classList.add("open");
+});
+document.getElementById("cancel-reset-btn").addEventListener("click", () => {
+  resetModal.classList.remove("open");
+});
+document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+  resetModal.classList.remove("open");
+  resetCloudData();
+});
+
+// 共有グループ切り替えモーダル制御
+const roomModal = document.getElementById("room-modal");
+const roomInput = document.getElementById("room-input");
+
+document.getElementById("open-room-modal-btn").addEventListener("click", () => {
+  roomInput.value = currentRoomId === "default" ? "" : currentRoomId;
+  roomModal.classList.add("open");
+  roomInput.focus();
+});
+
+document.getElementById("cancel-room-btn").addEventListener("click", () => {
+  roomModal.classList.remove("open");
+});
+
+document.getElementById("save-room-btn").addEventListener("click", () => {
+  const sanitized = sanitizeRoomId(roomInput.value);
+  currentRoomId = sanitized || "default";
+  roomModal.classList.remove("open");
+
+  // URLのクエリパラメータも更新（ブックマーク用）
+  const newUrl = new URL(window.location.href);
+  if (currentRoomId === "default") {
+    newUrl.searchParams.delete("room");
+  } else {
+    newUrl.searchParams.set("room", currentRoomId);
+  }
+  window.history.replaceState({}, "", newUrl);
+
+  subscribeToRoom(currentRoomId);
+});
+
+// 初期描画とFirebase接続開始
 renderLists();
 updateStats();
+updateRoomLabel();
+initFirebase();
 </script>
 </body>
 </html>
